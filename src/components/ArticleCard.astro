@@ -16,6 +16,9 @@ interface Props {
   featured?: boolean;
   size?: 'normal' | 'large';
   coverImage?: string;
+  coverAlt?: string;
+  coverUniform?: boolean;
+  coverFit?: 'cover' | 'contain';
 }
 
 const {
@@ -31,6 +34,9 @@ const {
   featured = false,
   size = 'normal',
   coverImage,
+  coverAlt = '',
+  coverUniform = false,
+  coverFit = 'cover',
 } = Astro.props;
 
 const formattedDate = date ? formatArticleDate(date, datePrecision) : null;
@@ -41,13 +47,13 @@ const voice = voiceLabelFor(authorSlug, earlierVoiceSlugs);
 const voiceClass = voice === 'earlier voice' ? 'voice-mark--earlier' : 'voice-mark--contemporary';
 ---
 
-<article class={`article-card${featured ? ' article-card--featured' : ''}${size === 'large' ? ' article-card--large' : ''}${coverImage ? ' article-card--with-cover' : ''}`}>
+<article class={`article-card${featured ? ' article-card--featured' : ''}${size === 'large' ? ' article-card--large' : ''}${coverImage ? ' article-card--with-cover' : ''}${coverUniform ? ' article-card--uniform-cover' : ''}${coverUniform && coverFit === 'contain' ? ' article-card--cover-contain' : ''}`}>
   {coverImage && (
     <a href={href} class="article-card__cover-link" tabindex="-1" aria-hidden="true">
       <img
         class="article-card__cover"
         src={coverImage}
-        alt=""
+        alt={coverAlt}
         width="140"
         height="180"
         loading="lazy"
@@ -122,6 +128,31 @@ const voiceClass = voice === 'earlier voice' ? 'voice-mark--earlier' : 'voice-ma
     object-fit: contain;
     border: 1px solid var(--color-border);
     background: var(--color-paper);
+  }
+
+  .article-card--uniform-cover {
+    align-items: flex-start;
+    gap: 1.35rem 1.5rem;
+  }
+
+  .article-card--uniform-cover .article-card__cover-link,
+  .article-card--uniform-cover .article-card__cover {
+    width: 11.25rem;
+    height: 15rem;
+    flex: 0 0 11.25rem;
+  }
+
+  .article-card--uniform-cover .article-card__cover {
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  .article-card--uniform-cover.article-card--cover-contain .article-card__cover {
+    object-fit: contain;
+  }
+
+  .article-card--uniform-cover .article-card__title {
+    margin-top: 0;
   }
 
   .article-card__body {

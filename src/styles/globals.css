@@ -587,6 +587,103 @@ h1, h2, h3, h4, h5, h6 {
   text-align: center;
 }
 
+.prose-journal .interview-photo--rae-plate,
+.prose-journal .interview-photo--rae-youth,
+.prose-journal .interview-photo--rae-company,
+.prose-journal .interview-photo--rae-face,
+.prose-journal .interview-photo--rae-palms,
+.prose-journal .interview-photo--rae-reading,
+.prose-journal .interview-photo--rae-mic,
+.prose-journal .interview-photo--rae-room,
+.prose-journal .interview-photo--rae-table {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.prose-journal .interview-photo--rae-plate img,
+.prose-journal .interview-photo--rae-youth img,
+.prose-journal .interview-photo--rae-company img,
+.prose-journal .interview-photo--rae-face img,
+.prose-journal .interview-photo--rae-palms img,
+.prose-journal .interview-photo--rae-reading img,
+.prose-journal .interview-photo--rae-mic img,
+.prose-journal .interview-photo--rae-room img,
+.prose-journal .interview-photo--rae-table img {
+  border: none;
+  background: #efeae0;
+}
+
+.prose-journal .interview-photo--rae-plate figcaption,
+.prose-journal .interview-photo--rae-youth figcaption,
+.prose-journal .interview-photo--rae-company figcaption,
+.prose-journal .interview-photo--rae-face figcaption,
+.prose-journal .interview-photo--rae-palms figcaption,
+.prose-journal .interview-photo--rae-reading figcaption,
+.prose-journal .interview-photo--rae-mic figcaption,
+.prose-journal .interview-photo--rae-room figcaption,
+.prose-journal .interview-photo--rae-table figcaption {
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+
+.prose-journal .interview-photo--rae-plate {
+  max-width: 20.5rem;
+  margin-top: 0.15rem;
+  margin-bottom: 2.5rem;
+}
+
+.prose-journal .interview-photo--rae-youth,
+.prose-journal .interview-photo--rae-mic {
+  max-width: 15.75rem;
+  margin-top: 2.2rem;
+  margin-bottom: 2.2rem;
+}
+
+.prose-journal .interview-photo--rae-face,
+.prose-journal .interview-photo--rae-room {
+  max-width: 18.75rem;
+  margin-top: 2.85rem;
+  margin-bottom: 2.6rem;
+}
+
+.prose-journal .interview-photo--rae-company,
+.prose-journal .interview-photo--rae-table {
+  max-width: 22.5rem;
+  margin-top: 2.9rem;
+  margin-bottom: 2.65rem;
+}
+
+.prose-journal .interview-photo--rae-reading {
+  max-width: 24rem;
+  margin-top: 2.9rem;
+  margin-bottom: 2.65rem;
+}
+
+.prose-journal .interview-photo--rae-palms {
+  max-width: 34rem;
+  margin-top: 2.9rem;
+  margin-bottom: 2.65rem;
+}
+
+.prose-journal .interview-pull {
+  clear: both;
+  margin: 2.75rem 0 2.5rem;
+  padding: 0.15rem 0 0.15rem 1.2rem;
+  border: none;
+  border-left: 2px solid var(--color-burgundy);
+  text-align: left;
+}
+
+.prose-journal .interview-pull .interview-epigraph-quote {
+  font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+  line-height: 1.28;
+  margin: 0;
+}
+
+.prose-journal .interview-pull .interview-epigraph-attr {
+  margin-top: 0.7rem;
+}
+
 @media (min-width: 760px) {
   .prose-journal .interview-photo--book {
     float: right;
@@ -610,6 +707,16 @@ h1, h2, h3, h4, h5, h6 {
     float: right;
     max-width: 16.25rem;
     margin: 0.15rem 0 1.15rem 1.85rem;
+  }
+
+  .prose-journal .interview-photo--rae-youth {
+    float: left;
+    margin: 0.2rem 1.85rem 1rem 0;
+  }
+
+  .prose-journal .interview-photo--rae-mic {
+    float: right;
+    margin: 0.2rem 0 1rem 1.85rem;
   }
 }
 
@@ -672,6 +779,13 @@ h1, h2, h3, h4, h5, h6 {
     display: block;
     margin: 2.1rem auto 2.5rem;
     max-width: 14.25rem;
+  }
+
+  .prose-journal .interview-photo--rae-youth,
+  .prose-journal .interview-photo--rae-mic {
+    float: none;
+    display: block;
+    margin: 2.2rem auto 2.4rem;
   }
 }
 

@@ -19,16 +19,20 @@ const pathname = Astro.url.pathname;
   <div class="container">
     <div class="header-inner">
       <div class="header-masthead">
-        <a href="/" class="masthead" aria-label="The Rang Yan Review — home">
+        <div class="masthead">
           <div class="masthead__rule" aria-hidden="true"></div>
 
-          <div class="masthead__title" aria-hidden="true">
-            <span class="masthead__the">The</span>
+          <div class="masthead__title">
+            <a href="/" class="masthead__the">The</a>
             <span class="masthead__name">
-              <span class="masthead__rang">Rang</span>
-              <span class="masthead__yan">Yan</span>
+              <a href="/" class="masthead__rang">Rang</a>
+              <a href="/" class="masthead__yan">Yan</a>
+              <a href="/about/" class="masthead__epigraph">
+                “We inherit the most luminous layers —<br />
+                and we spend our lives trying to accept the rest.”
+              </a>
             </span>
-            <span class="masthead__review">Review</span>
+            <a href="/" class="masthead__review">Review</a>
           </div>
 
           <div class="masthead__double-rule" aria-hidden="true">
@@ -36,13 +40,13 @@ const pathname = Astro.url.pathname;
             <span></span>
           </div>
 
-          <div class="masthead__bottom">
+          <a href="/" class="masthead__bottom" aria-label="The Rang Yan Review — home">
             <span class="masthead__tagline">
               A quarterly journal of literature, critical theory, and international culture
             </span>
             <span class="masthead__established">Est. 2026</span>
-          </div>
-        </a>
+          </a>
+        </div>
 
         <nav class="header-nav" aria-label="Main navigation">
           <ul class="nav-group" role="list">
@@ -134,6 +138,8 @@ const pathname = Astro.url.pathname;
     align-items: baseline;
     gap: 1rem;
     padding-top: 0.75rem;
+    text-decoration: none;
+    color: inherit;
   }
 
   .masthead__established {
@@ -164,6 +170,8 @@ const pathname = Astro.url.pathname;
     align-items: end;
     padding: 0.85rem 0 0.95rem;
     min-height: 5.5rem;
+    text-decoration: none;
+    color: inherit;
   }
 
   .masthead__the {
@@ -178,11 +186,16 @@ const pathname = Astro.url.pathname;
     color: #b0aaa0;
     padding-right: 0.15em;
     margin-bottom: 0.15rem;
+    text-decoration: none;
   }
 
   .masthead__name {
     grid-column: 1 / -1;
     grid-row: 2;
+    position: relative;
+    justify-self: start;
+    width: max-content;
+    max-width: 100%;
     display: flex;
     align-items: baseline;
     gap: 0.28em;
@@ -193,12 +206,56 @@ const pathname = Astro.url.pathname;
     letter-spacing: -0.02em;
   }
 
+  .masthead__epigraph {
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    width: min(31.2rem, 46vw);
+    margin: 0;
+    padding-left: 1.35rem;
+    box-sizing: content-box;
+    transform: translateY(-46%) translateX(0.55rem);
+    opacity: 0;
+    font-family: var(--font-serif-body);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.104rem, 1.5vw, 1.296rem);
+    line-height: 1.45;
+    letter-spacing: 0;
+    color: var(--color-ink);
+    text-align: left;
+    text-decoration: none;
+    pointer-events: none;
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .masthead__title:hover .masthead__epigraph,
+  .masthead__epigraph:hover {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(-46%) translateX(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .masthead__epigraph {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 1100px) {
+    .masthead__epigraph {
+      display: none;
+    }
+  }
+
   .masthead__rang {
     color: var(--color-ink);
+    text-decoration: none;
   }
 
   .masthead__yan {
     color: var(--color-burgundy);
+    text-decoration: none;
   }
 
   .masthead__review {
@@ -214,6 +271,7 @@ const pathname = Astro.url.pathname;
     color: var(--color-ink);
     padding-right: 0.12em;
     margin-top: 0.35rem;
+    text-decoration: none;
   }
 
   .masthead__double-rule {
