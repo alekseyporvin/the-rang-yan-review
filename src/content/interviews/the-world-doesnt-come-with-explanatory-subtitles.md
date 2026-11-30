@@ -21,8 +21,6 @@ featured: true
   <figcaption>Rae Armantrout.</figcaption>
 </figure>
 
-<p class="interview-intro">For more than fifty years Rae Armantrout has written poems that refuse to finish the thought for the reader. The sections sit against one another. A plain sentence arrives where a conclusion might have been. Here she talks about the books she wrote as a young woman, the poets she kept and the banners she would not carry, the years after a cancer diagnosis that never became the expected story, and the wish, still, to see what is already in the room.</p>
-
 <p class="interview-q"><span class="interview-who">AP</span> You were one of the ten writers in <em>The Grand Piano</em>, the collective memoir of the San Francisco Language poetry scene between 1975 and 1980. Writing about that period in a form that deliberately fragments authorship, did you find your earlier poems in <em>Extremities</em> and <em>The Invention of Hunger</em> describing a self you no longer recognize, or one you'd been avoiding?</p>
 
 <figure class="interview-photo interview-photo--rae-youth">
