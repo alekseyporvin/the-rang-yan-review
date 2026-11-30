@@ -28,7 +28,7 @@ const pathname = Astro.url.pathname;
               <a href="/" class="masthead__rang">Rang</a>
               <a href="/" class="masthead__yan">Yan</a>
               <a href="/about/" class="masthead__epigraph">
-                “We inherit the most luminous layers —<br />
+                “We inherit the most luminous layers —<br class="masthead__epigraph-break" />
                 and we spend our lives trying to accept the rest.”
               </a>
             </span>
@@ -244,6 +244,45 @@ const pathname = Astro.url.pathname;
 
   @media (max-width: 1100px) {
     .masthead__epigraph {
+      display: none;
+    }
+  }
+
+  @media (pointer: coarse) and (min-width: 1101px),
+    (hover: none) and (min-width: 1101px) {
+    .masthead__epigraph {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(-46%) translateX(0);
+    }
+  }
+
+  @media (pointer: coarse) and (max-width: 1100px),
+    (hover: none) and (max-width: 1100px) {
+    .masthead__name {
+      flex-wrap: wrap;
+      width: 100%;
+      max-width: 34rem;
+    }
+
+    .masthead__epigraph {
+      display: block;
+      position: static;
+      left: auto;
+      top: auto;
+      flex: 1 0 100%;
+      width: 100%;
+      max-width: 100%;
+      margin: 0.85rem 0 0.55rem;
+      padding-left: 0.06rem;
+      box-sizing: border-box;
+      transform: none;
+      opacity: 1;
+      pointer-events: auto;
+      font-size: clamp(1.02rem, 3.6vw, 1.18rem);
+    }
+
+    .masthead__epigraph-break {
       display: none;
     }
   }
