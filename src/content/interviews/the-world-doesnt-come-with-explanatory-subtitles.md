@@ -6,7 +6,7 @@ authorRole: "Interviewer"
 relatedAuthorSlugs:
   - rae-armantrout
 date: 2026-11-30
-excerpt: "For more than fifty years, Rae Armantrout has made poetry out of the fractures in how we think, speak, and make sense of the world. Her poems resist the consolations of coherence, setting one fragment against another and leaving the reader to reckon with what remains unresolved. In this conversation, she looks back on the books she wrote as a young woman, the poets who shaped her and the political allegiances she refused, the years following a cancer diagnosis that unsettled the narratives others might have imposed on her life, and the enduring discipline of attention: learning to see what is already here, in the midst of the world we inhabit and the conditions that shape it."
+excerpt: "For more than fifty years, Rae Armantrout has made poetry out of the fractures in how we think, speak, and make sense of the world. Her poems resist the consolations of coherence, setting one fragment against another and leaving the reader to reckon with what remains unresolved. In this conversation, she looks back on the books she wrote as a young woman, the poets who shaped her and the political allegiances she refused, the years following a cancer diagnosis that unsettled the narratives others might have imposed on her life, and the enduring discipline of attention: learning to see what is already here, in the midst of the world we inhabit and the conditions that shape it. The conversation was conducted by Aleksey Porvin, Editor-in-Chief of The Rang Yan Review."
 previewImage: "/images/interviews/rae-armantrout-major.jpg"
 tags:
   - interviews
