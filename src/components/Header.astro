@@ -101,9 +101,47 @@ const pathname = Astro.url.pathname;
 <style>
   .site-header {
     background: var(--color-paper);
-    border-bottom: 1px solid var(--color-border);
-    position: relative;
+    border-bottom: none;
+    position: sticky;
+    top: 0;
     z-index: 100;
+    box-sizing: border-box;
+    height: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .site-header > .container {
+    width: 100%;
+  }
+
+  @media (min-width: 1201px) {
+    .site-header {
+      height: calc(209.22px - 0.5cm);
+    }
+  }
+
+  .site-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      #e7f3e6 0%,
+      #d3e7d4 18%,
+      #b7d8bb 40%,
+      #a3cbaa 50%,
+      #c5e0c8 68%,
+      #deeedd 84%,
+      #e8f4e7 100%
+    );
+    pointer-events: none;
   }
 
   .header-inner {
@@ -111,14 +149,14 @@ const pathname = Astro.url.pathname;
     align-items: flex-start;
     justify-content: center;
     gap: 0.75rem;
-    padding: 1.5rem 0 1.1rem;
+    padding: 0.625rem 0 0.15rem;
   }
 
   .header-masthead {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 1.15rem;
+    gap: 0.15rem;
     width: 100%;
     max-width: 100%;
   }
@@ -137,14 +175,14 @@ const pathname = Astro.url.pathname;
     justify-content: space-between;
     align-items: baseline;
     gap: 1rem;
-    padding-top: 0.75rem;
+    padding-top: 0.1rem;
     text-decoration: none;
     color: inherit;
   }
 
   .masthead__established {
     font-family: var(--font-serif);
-    font-size: 0.7rem;
+    font-size: 0.86rem;
     font-weight: 400;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -168,8 +206,8 @@ const pathname = Astro.url.pathname;
     grid-template-columns: 1fr auto;
     grid-template-rows: auto auto auto;
     align-items: end;
-    padding: 0.85rem 0 0.95rem;
-    min-height: 5.5rem;
+    padding: 0.2rem 0 0.05rem;
+    min-height: 0;
     text-decoration: none;
     color: inherit;
   }
@@ -179,13 +217,14 @@ const pathname = Astro.url.pathname;
     grid-row: 1;
     justify-self: end;
     font-family: var(--font-serif);
-    font-size: 0.78rem;
+    font-size: 0.689rem;
+    line-height: 1.05;
     font-weight: 400;
     letter-spacing: 0.55em;
     text-transform: uppercase;
     color: #b0aaa0;
     padding-right: 0.15em;
-    margin-bottom: 0.15rem;
+    margin-bottom: 0;
     text-decoration: none;
   }
 
@@ -200,7 +239,7 @@ const pathname = Astro.url.pathname;
     align-items: baseline;
     gap: 0.28em;
     font-family: var(--font-serif);
-    font-size: clamp(3.4rem, 9vw, 5.6rem);
+    font-size: clamp(3rem, 7.941vw, 4.94rem);
     font-weight: 700;
     line-height: 0.9;
     letter-spacing: -0.02em;
@@ -209,18 +248,18 @@ const pathname = Astro.url.pathname;
   .masthead__epigraph {
     position: absolute;
     left: 100%;
-    top: 50%;
-    width: min(31.2rem, 46vw);
+    top: 0;
+    width: min(44rem, 42vw);
     margin: 0;
     padding-left: 1.35rem;
     box-sizing: content-box;
-    transform: translateY(-46%) translateX(0.55rem);
+    transform: translateX(calc(0.55rem + 3cm));
     opacity: 0;
     font-family: var(--font-serif-body);
     font-style: italic;
     font-weight: 400;
-    font-size: clamp(1.104rem, 1.5vw, 1.296rem);
-    line-height: 1.45;
+    font-size: clamp(1.542rem, 2.097vw, 1.812rem);
+    line-height: 1.15;
     letter-spacing: 0;
     color: var(--color-ink);
     text-align: left;
@@ -233,7 +272,7 @@ const pathname = Astro.url.pathname;
   .masthead__epigraph:hover {
     opacity: 1;
     pointer-events: auto;
-    transform: translateY(-46%) translateX(0);
+    transform: translateX(3cm);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -253,7 +292,7 @@ const pathname = Astro.url.pathname;
     .masthead__epigraph {
       opacity: 1;
       pointer-events: auto;
-      transform: translateY(-46%) translateX(0);
+      transform: translateX(3cm);
     }
   }
 
@@ -273,13 +312,13 @@ const pathname = Astro.url.pathname;
       flex: 1 0 100%;
       width: 100%;
       max-width: 100%;
-      margin: 0.85rem 0 0.55rem;
+      margin: 0.522rem 0 0.338rem;
       padding-left: 0.06rem;
       box-sizing: border-box;
       transform: none;
       opacity: 1;
       pointer-events: auto;
-      font-size: clamp(1.02rem, 3.6vw, 1.18rem);
+      font-size: clamp(1.425rem, 5.034vw, 1.65rem);
     }
 
     .masthead__epigraph-break {
@@ -303,20 +342,21 @@ const pathname = Astro.url.pathname;
     justify-self: end;
     align-self: start;
     font-family: var(--font-serif);
-    font-size: clamp(1rem, 2.4vw, 1.35rem);
+    font-size: clamp(0.883rem, 2.117vw, 1.191rem);
+    line-height: 1.05;
     font-weight: 400;
     letter-spacing: 0.42em;
     text-transform: uppercase;
     color: var(--color-ink);
     padding-right: 0.12em;
-    margin-top: 0.35rem;
+    margin-top: 0.04rem;
     text-decoration: none;
   }
 
   .masthead__double-rule {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 2px;
   }
 
   .masthead__double-rule span {
@@ -333,12 +373,13 @@ const pathname = Astro.url.pathname;
 
   .masthead__tagline {
     font-family: var(--font-serif-body);
-    font-size: 0.82rem;
+    font-size: 1.006rem;
     font-style: italic;
     font-weight: 400;
     color: var(--color-ink-muted);
-    line-height: 1.45;
-    max-width: 34rem;
+    line-height: 1.05;
+    max-width: none;
+    white-space: nowrap;
   }
 
   .masthead:hover .masthead__yan {
@@ -354,7 +395,7 @@ const pathname = Astro.url.pathname;
     align-items: center;
     justify-content: center;
     width: 100%;
-    padding-top: 0.15rem;
+    padding-top: 0;
     overflow: visible;
   }
 
@@ -372,12 +413,13 @@ const pathname = Astro.url.pathname;
 
   .nav-link {
     font-family: var(--font-sans);
-    font-size: calc(0.76rem * 1.3);
+    font-size: calc(0.76rem * 1.29675);
+    line-height: 1.15;
     font-weight: 500;
     color: var(--color-ink-secondary);
     -webkit-text-fill-color: currentColor;
     text-decoration: none;
-    padding: 0.3rem 0.22rem;
+    padding: 0.08rem 0.12rem;
     border-radius: 3px;
     letter-spacing: 0;
     white-space: nowrap;
@@ -457,7 +499,7 @@ const pathname = Astro.url.pathname;
   .mobile-nav-link {
     display: block;
     font-family: var(--font-sans);
-    font-size: calc(1.235rem * 1.3);
+    font-size: calc(1.235rem * 2.1125);
     font-weight: 500;
     color: var(--color-ink-secondary);
     text-decoration: none;
@@ -503,7 +545,7 @@ const pathname = Astro.url.pathname;
     .mobile-menu-btn {
       display: flex;
       flex-shrink: 0;
-      margin-top: 0.35rem;
+      margin-top: 0.215rem;
     }
 
     .header-nav {
@@ -517,13 +559,34 @@ const pathname = Astro.url.pathname;
     .mobile-nav[aria-hidden="false"] {
       display: block;
     }
+
+    .site-header:has(.mobile-nav[aria-hidden="false"]) {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      height: auto;
+      max-height: 100vh;
+      max-height: 100dvh;
+      overflow: hidden;
+    }
+
+    .site-header:has(.mobile-nav[aria-hidden="false"]) > .container {
+      flex: 0 0 auto;
+    }
+
+    .site-header:has(.mobile-nav[aria-hidden="false"]) .mobile-nav {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
   }
 
   @media (max-width: 720px) {
     .masthead__bottom {
       flex-direction: column;
       align-items: flex-start;
-      gap: 0.35rem;
+      gap: 0.215rem;
     }
 
     .masthead__established {
@@ -531,11 +594,13 @@ const pathname = Astro.url.pathname;
     }
 
     .masthead__name {
-      font-size: clamp(2.6rem, 14vw, 3.6rem);
+      font-size: clamp(2.294rem, 12.352vw, 3.177rem);
     }
 
     .masthead__tagline {
-      font-size: 0.78rem;
+      font-size: 0.958rem;
+      line-height: 1.15;
+      white-space: normal;
     }
   }
 </style>
