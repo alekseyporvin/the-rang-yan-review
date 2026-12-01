@@ -1,20 +1,38 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import ArticleCard from '../../components/ArticleCard.astro';
+import { articleDateTime, formatArticleDate } from '../../lib/dates';
+import { essayFigure } from '../../lib/essayFigures';
+import { withJournalItalics, withTitleItalics } from '../../lib/journal';
+import { getEarlierVoiceSlugs, voiceLabelFor } from '../../lib/voices';
 
 const allEssays = (await getCollection('essays', e => !e.data.draft))
   .sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0));
 
-// Collect all unique tags
-const allTags = [...new Set(allEssays.flatMap(e => e.data.tags))].sort();
+const LEAD_SLUG = 're-daseining-in-the-dazwischensein';
 
-const selectedTag = Astro.url.searchParams.get('tag') || '';
-const filtered = selectedTag
-  ? allEssays.filter(e => e.data.tags.includes(selectedTag))
-  : allEssays;
+type Essay = CollectionEntry<'essays'>;
+
+function arrange(essays: Essay[]) {
+  if (essays.length === 0) return { lead: undefined, pair: [] as Essay[], rest: [] as Essay[] };
+  const lead = essays.find(essay => essay.slug === LEAD_SLUG) ?? essays[0];
+  const others = essays.filter(essay => essay.slug !== lead.slug);
+  return { lead, pair: others.slice(0, 2), rest: others.slice(2) };
+}
+
+const allTags = [...new Set(allEssays.flatMap(e => e.data.tags))].sort();
+const { lead, pair, rest } = arrange(allEssays);
+const earlierVoiceSlugs = await getEarlierVoiceSlugs();
+
+function voiceFor(essay: Essay) {
+  const voice = voiceLabelFor(essay.data.authorSlug, earlierVoiceSlugs);
+  return {
+    voice,
+    className: voice === 'earlier voice' ? 'voice-mark--earlier' : 'voice-mark--contemporary',
+  };
+}
 ---
 
 <Layout
@@ -37,55 +55,185 @@ const filtered = selectedTag
         <nav class="tag-filter" aria-label="Filter by tag">
           <span class="tag-filter__label">Filter by topic:</span>
           <div class="tag-filter__tags">
-            <a
-              href="/essays/"
-              class={`tag-btn${!selectedTag ? ' tag-btn--active' : ''}`}
-              aria-current={!selectedTag ? 'page' : undefined}
-            >All</a>
+            <a href="/essays/" class="tag-btn tag-btn--active" data-tag="" aria-current="page">All</a>
             {allTags.map(tag => (
-              <a
-                href={`/essays/?tag=${encodeURIComponent(tag)}`}
-                class={`tag-btn${selectedTag === tag ? ' tag-btn--active' : ''}`}
-                aria-current={selectedTag === tag ? 'page' : undefined}
-              >{tag}</a>
+              <a href={`/essays/?tag=${encodeURIComponent(tag)}`} class="tag-btn" data-tag={tag}>{tag}</a>
             ))}
           </div>
         </nav>
       )}
 
-      {filtered.length === 0 ? (
-        <p class="no-results">{selectedTag ? 'No essays found for this tag.' : 'No essays published yet.'}</p>
-      ) : (
-        <div class="articles-list">
-          {filtered.map(essay => (
-            <ArticleCard
-              title={essay.data.title}
-              author={essay.data.author}
-              authorSlug={essay.data.authorSlug}
-              date={essay.data.date}
-              excerpt={essay.data.excerpt}
-              href={`/essays/${essay.slug}/`}
-              tags={essay.data.tags}
-              size="large"
-            />
-          ))}
+      <p class="no-results" id="essay-empty" hidden>No essays found for this tag.</p>
+
+      {lead && (
+        <div class="essay-feature" id="essay-feature">
+          <article
+            class="essay-piece"
+            data-slug={lead.slug}
+            data-date={lead.data.date?.toISOString() ?? ''}
+            data-tags={lead.data.tags.join('|')}
+          >
+            {essayFigure(lead.slug) && (
+              <a class="essay-piece__figure" href={`/essays/${lead.slug}/`} tabindex="-1" aria-hidden="true">
+                <img src={essayFigure(lead.slug)?.src} alt={essayFigure(lead.slug)?.alt} width="744" height="1024" />
+              </a>
+            )}
+            <div class="essay-piece__copy">
+              <p class="category-label">{lead.data.category || 'Essay'}</p>
+              <h2 class="essay-piece__title">
+                <a href={`/essays/${lead.slug}/`} set:html={withTitleItalics(lead.data.title)} />
+              </h2>
+              <p class="essay-byline">
+                <a href={`/authors/${lead.data.authorSlug}/`}>{lead.data.author}</a>
+                <span class={`voice-mark ${voiceFor(lead).className}`}>{voiceFor(lead).voice}</span>
+                {lead.data.date && (
+                  <span class="essay-piece__when">
+                    <span aria-hidden="true">·</span>
+                    <time datetime={articleDateTime(lead.data.date, lead.data.datePrecision)}>
+                      {formatArticleDate(lead.data.date, lead.data.datePrecision)}
+                    </time>
+                  </span>
+                )}
+              </p>
+              <p class="essay-piece__excerpt" set:html={withJournalItalics(lead.data.excerpt)} />
+            </div>
+          </article>
         </div>
       )}
+
+      <div class="essay-pair" id="essay-pair">
+        {pair.map(essay => (
+          <article
+            class="essay-piece"
+            data-slug={essay.slug}
+            data-date={essay.data.date?.toISOString() ?? ''}
+            data-tags={essay.data.tags.join('|')}
+          >
+            {essayFigure(essay.slug) && (
+              <a class="essay-piece__figure" href={`/essays/${essay.slug}/`} tabindex="-1" aria-hidden="true">
+                <img src={essayFigure(essay.slug)?.src} alt={essayFigure(essay.slug)?.alt} width="1024" height="768" />
+              </a>
+            )}
+            <div class="essay-piece__copy">
+              <p class="category-label">{essay.data.category || 'Essay'}</p>
+              <h2 class="essay-piece__title">
+                <a href={`/essays/${essay.slug}/`} set:html={withTitleItalics(essay.data.title)} />
+              </h2>
+              <p class="essay-byline">
+                <a href={`/authors/${essay.data.authorSlug}/`}>{essay.data.author}</a>
+                <span class={`voice-mark ${voiceFor(essay).className}`}>{voiceFor(essay).voice}</span>
+                {essay.data.date && (
+                  <span class="essay-piece__when">
+                    <span aria-hidden="true">·</span>
+                    <time datetime={articleDateTime(essay.data.date, essay.data.datePrecision)}>
+                      {formatArticleDate(essay.data.date, essay.data.datePrecision)}
+                    </time>
+                  </span>
+                )}
+              </p>
+              <p class="essay-piece__excerpt" set:html={withJournalItalics(essay.data.excerpt)} />
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <section class="essay-archive" id="essay-archive" aria-labelledby="all-essays-heading" hidden={rest.length === 0}>
+          <h2 id="all-essays-heading" class="essay-archive__heading">All Essays</h2>
+          <div class="essay-archive__list" id="essay-list">
+            {rest.map(essay => (
+              <article
+                class="essay-piece"
+                data-slug={essay.slug}
+                data-date={essay.data.date?.toISOString() ?? ''}
+                data-tags={essay.data.tags.join('|')}
+              >
+                {essayFigure(essay.slug) && (
+                  <a class="essay-piece__figure" href={`/essays/${essay.slug}/`} tabindex="-1" aria-hidden="true">
+                    <img src={essayFigure(essay.slug)?.src} alt={essayFigure(essay.slug)?.alt} width="1024" height="768" />
+                  </a>
+                )}
+                <div class="essay-piece__copy">
+                  <p class="category-label">{essay.data.category || 'Essay'}</p>
+                  <h3 class="essay-piece__title">
+                    <a href={`/essays/${essay.slug}/`} set:html={withTitleItalics(essay.data.title)} />
+                  </h3>
+                  <p class="essay-byline">
+                    <a href={`/authors/${essay.data.authorSlug}/`}>{essay.data.author}</a>
+                    <span class={`voice-mark ${voiceFor(essay).className}`}>{voiceFor(essay).voice}</span>
+                    {essay.data.date && (
+                      <span class="essay-piece__when">
+                        <span aria-hidden="true">·</span>
+                        <time datetime={articleDateTime(essay.data.date, essay.data.datePrecision)}>
+                          {formatArticleDate(essay.data.date, essay.data.datePrecision)}
+                        </time>
+                      </span>
+                    )}
+                  </p>
+                  <p class="essay-piece__excerpt" set:html={withJournalItalics(essay.data.excerpt)} />
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
     </div>
   </main>
 
   <Footer />
 </Layout>
 
+<script is:inline>
+  (function () {
+    const LEAD = 're-daseining-in-the-dazwischensein';
+    const feature = document.getElementById('essay-feature');
+    const pair = document.getElementById('essay-pair');
+    const archive = document.getElementById('essay-archive');
+    const list = document.getElementById('essay-list');
+    const empty = document.getElementById('essay-empty');
+    if (!feature || !pair || !list) return;
+
+    const tag = new URLSearchParams(location.search).get('tag') || '';
+    document.querySelectorAll('.tag-btn').forEach((link) => {
+      const active = (link.getAttribute('data-tag') || '') === tag;
+      link.classList.toggle('tag-btn--active', active);
+      if (active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    if (!tag) return;
+
+    const pieces = [...document.querySelectorAll('.essay-piece')];
+    const pool = pieces
+      .filter((el) => (el.getAttribute('data-tags') || '').split('|').includes(tag))
+      .sort((a, b) => (b.getAttribute('data-date') || '').localeCompare(a.getAttribute('data-date') || ''));
+
+    if (pool.length === 0) {
+      feature.hidden = true;
+      pair.hidden = true;
+      if (archive) archive.hidden = true;
+      if (empty) empty.hidden = false;
+      return;
+    }
+
+    const lead = pool.find((el) => el.getAttribute('data-slug') === LEAD) || pool[0];
+    const others = pool.filter((el) => el !== lead);
+    pieces.forEach((el) => { el.hidden = !pool.includes(el); });
+    feature.hidden = false;
+    feature.replaceChildren(lead);
+    pair.replaceChildren(...others.slice(0, 2));
+    pair.hidden = others.length === 0;
+    list.replaceChildren(...others.slice(2));
+    if (archive) archive.hidden = others.length < 3;
+  })();
+</script>
+
 <style>
   .section-page {
-    padding: 4rem 0 0;
+    padding: 3.5rem 0 4.5rem;
   }
 
   .section-page-header {
-    max-width: 60ch;
-    margin-bottom: 3rem;
-    padding-bottom: 2rem;
+    max-width: 42rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
     border-bottom: 2px solid var(--color-ink);
   }
 
@@ -97,7 +245,7 @@ const filtered = selectedTag
     font-family: var(--font-serif);
     font-size: clamp(2rem, 4vw, 2.75rem);
     font-weight: 700;
-    margin: 0 0 1rem;
+    margin: 0 0 0.85rem;
     letter-spacing: -0.02em;
     color: var(--color-ink);
   }
@@ -115,7 +263,7 @@ const filtered = selectedTag
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem 0.75rem;
-    margin-bottom: 2.5rem;
+    margin-bottom: 2.75rem;
   }
 
   .tag-filter__label {
@@ -143,7 +291,7 @@ const filtered = selectedTag
     padding: 0.3rem 0.7rem;
     border-radius: 2px;
     text-decoration: none;
-    transition: all 0.15s;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
   }
 
   .tag-btn:hover,
@@ -153,8 +301,231 @@ const filtered = selectedTag
     color: var(--color-paper);
   }
 
-  .articles-list {
-    max-width: 72ch;
+  .essay-feature .essay-piece {
+    display: grid;
+    grid-template-columns: minmax(16rem, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(1.75rem, 4vw, 4.25rem);
+    align-items: start;
+  }
+
+  .essay-feature .essay-piece:not(:has(.essay-piece__figure)) {
+    grid-template-columns: minmax(0, 42rem);
+  }
+
+  .essay-piece__figure {
+    display: block;
+    background: var(--color-paper-dark);
+    line-height: 0;
+  }
+
+  .essay-feature .essay-piece__figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 44rem;
+    object-fit: contain;
+    object-position: center center;
+  }
+
+  .essay-piece__copy {
+    min-width: 0;
+  }
+
+  .essay-feature .essay-piece__copy {
+    padding-top: 0.35rem;
+  }
+
+  .essay-piece__title {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+
+  .essay-feature .essay-piece__title {
+    font-size: clamp(2.45rem, 4.3vw, 3.9rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    margin: 0.7rem 0 1rem;
+  }
+
+  .essay-piece__title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .essay-piece__title a:hover {
+    color: var(--color-burgundy);
+  }
+
+  .essay-byline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem 0.75rem;
+    margin: 0 0 1.05rem;
+    font-family: var(--font-sans);
+    font-size: 0.98rem;
+  }
+
+  .essay-byline a {
+    color: var(--color-ink);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .essay-byline a:hover {
+    color: var(--color-burgundy);
+  }
+
+  .voice-mark {
+    display: inline-block;
+    flex: 0 0 auto;
+    font-family: var(--font-sans);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1;
+    padding-bottom: 0.18rem;
+    border-bottom: 1px solid currentColor;
+    white-space: nowrap;
+  }
+
+  .voice-mark--contemporary {
+    color: var(--color-green);
+  }
+
+  .voice-mark--earlier {
+    color: var(--color-burgundy);
+  }
+
+  .essay-piece__excerpt {
+    margin: 0;
+  }
+
+  .essay-feature .essay-piece__excerpt {
+    font-family: var(--font-serif-body);
+    font-size: clamp(1.05rem, 1.35vw, 1.22rem);
+    line-height: 1.55;
+    color: var(--color-ink-secondary);
+    max-width: 38rem;
+  }
+
+  .essay-feature .essay-piece__when,
+  .essay-pair .essay-piece__when,
+  .essay-pair .category-label,
+  .essay-archive .category-label {
+    display: none;
+  }
+
+  .essay-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    margin-top: clamp(3rem, 6vw, 4.75rem);
+    padding-top: clamp(2.25rem, 4vw, 3.25rem);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .essay-pair .essay-piece {
+    min-width: 0;
+  }
+
+  .essay-pair .essay-piece__figure {
+    margin-bottom: 1.15rem;
+  }
+
+  .essay-pair .essay-piece__figure img {
+    display: block;
+    width: 100%;
+    height: 16.25rem;
+    object-fit: contain;
+    object-position: center center;
+  }
+
+  .essay-pair .essay-piece__title {
+    font-size: clamp(1.5rem, 2.15vw, 1.95rem);
+    line-height: 1.15;
+    margin: 0 0 0.55rem;
+  }
+
+  .essay-pair .essay-piece__excerpt {
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--color-ink-secondary);
+  }
+
+  .essay-archive {
+    margin-top: clamp(3.25rem, 6vw, 5rem);
+  }
+
+  .essay-archive__heading {
+    font-family: var(--font-serif);
+    font-size: clamp(1.7rem, 2.4vw, 2.15rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.35rem;
+    color: var(--color-ink);
+  }
+
+  .essay-archive__list {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .essay-archive .essay-piece {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .essay-archive .essay-piece__figure {
+    display: block;
+    flex: 0 0 14.625rem;
+    width: 14.625rem;
+    background: var(--color-paper-dark);
+  }
+
+  .essay-archive .essay-piece__figure img {
+    display: block;
+    width: 14.625rem;
+    height: 19.5rem;
+    object-fit: contain;
+    object-position: center center;
+  }
+
+  .essay-archive .essay-piece__copy {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .essay-archive .essay-piece__title {
+    font-size: clamp(1.22rem, 1.7vw, 1.48rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    margin: 0 0 0.4rem;
+  }
+
+  .essay-archive .essay-byline {
+    margin-bottom: 0.45rem;
+    font-size: 0.84rem;
+    color: var(--color-ink-muted);
+  }
+
+  .essay-archive .essay-byline a {
+    color: var(--color-ink-secondary);
+  }
+
+  .essay-archive .essay-piece__excerpt {
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--color-ink-secondary);
+    max-width: 68ch;
   }
 
   .no-results {
@@ -162,5 +533,51 @@ const filtered = selectedTag
     font-size: 0.95rem;
     color: var(--color-ink-muted);
     padding: 2rem 0;
+  }
+
+  @media (max-width: 800px) {
+    .section-page {
+      padding-top: 2.5rem;
+    }
+
+    .essay-feature .essay-piece,
+    .essay-pair {
+      grid-template-columns: 1fr;
+    }
+
+    .essay-feature .essay-piece {
+      gap: 1.35rem;
+    }
+
+    .essay-feature .essay-piece__figure img {
+      max-height: none;
+    }
+
+    .essay-feature .essay-piece__title {
+      font-size: clamp(2rem, 9vw, 2.7rem);
+    }
+
+    .essay-pair {
+      gap: 2.75rem;
+      margin-top: 2.75rem;
+    }
+
+    .essay-pair .essay-piece__figure img {
+      height: auto;
+      max-height: none;
+    }
+
+    .essay-archive .essay-piece {
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .essay-archive .essay-piece__figure,
+    .essay-archive .essay-piece__figure img {
+      width: min(14.625rem, 100%);
+      flex-basis: auto;
+      height: auto;
+      max-height: 19.5rem;
+    }
   }
 </style>

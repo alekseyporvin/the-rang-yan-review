@@ -4,6 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ArticleCard from '../components/ArticleCard.astro';
+import { essayFigure } from '../lib/essayFigures';
 
 // Get current issue: newest issue with status: current
 const allIssues = await getCollection('issues');
@@ -174,6 +175,11 @@ const collectionMap: Record<string, string> = {
 function articleHref(a: { collection: string; slug: string }) {
   return `/${a.collection}/${a.slug}/`;
 }
+
+function homeFigure(item: { collection: string; slug: string }) {
+  if (item.collection === 'essays') return essayFigure(item.slug);
+  return homeInterviewFigure[item.slug];
+}
 ---
 
 <Layout
@@ -241,7 +247,9 @@ function articleHref(a: { collection: string; slug: string }) {
               <a href="/archive/" class="section-link">View full issue →</a>
             </div>
             <div class="articles-grid articles-grid--3">
-              {currentIssueArticles.map(article => (
+              {currentIssueArticles.map(article => {
+                const figure = article.collection === 'essays' ? essayFigure(article.slug) : undefined;
+                return (
                 <ArticleCard
                   category={article.data.category}
                   title={article.data.title}
@@ -252,8 +260,13 @@ function articleHref(a: { collection: string; slug: string }) {
                   excerpt={article.data.excerpt}
                   href={articleHref(article)}
                   tags={article.data.tags}
+                  coverImage={figure?.src}
+                  coverAlt={figure?.alt}
+                  coverUniform={Boolean(figure)}
+                  coverFit="contain"
                 />
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
@@ -276,7 +289,9 @@ function articleHref(a: { collection: string; slug: string }) {
                       <a href={section.href}>{section.title}</a>
                     </h3>
                   </div>
-                  {section.items.map(item => (
+                  {section.items.map(item => {
+                    const figure = homeFigure(item);
+                    return (
                     <ArticleCard
                       title={item.data.title}
                       author={item.data.author}
@@ -285,12 +300,13 @@ function articleHref(a: { collection: string; slug: string }) {
                       datePrecision={item.data.datePrecision}
                       excerpt={item.data.excerpt}
                       href={articleHref(item)}
-                      coverImage={homeInterviewFigure[item.slug]?.src}
-                      coverAlt={homeInterviewFigure[item.slug]?.alt}
-                      coverUniform={Boolean(homeInterviewFigure[item.slug])}
-                      coverFit={homeInterviewFigure[item.slug]?.fit}
+                      coverImage={figure?.src}
+                      coverAlt={figure?.alt}
+                      coverUniform={Boolean(figure)}
+                      coverFit={item.collection === 'essays' ? 'contain' : homeInterviewFigure[item.slug]?.fit}
                     />
-                  ))}
+                    );
+                  })}
                   <a href={section.href} class="col-more-link">{section.more}</a>
                 </div>
               ))}
