@@ -39,13 +39,6 @@ const pathname = Astro.url.pathname;
             <span></span>
             <span></span>
           </div>
-
-          <a href="/" class="masthead__bottom" aria-label="The Rang Yan Review — home">
-            <span class="masthead__tagline">
-              A quarterly journal of literature, critical theory, and international culture
-            </span>
-            <span class="masthead__established">Est. 2026</span>
-          </a>
         </div>
 
         <nav class="header-nav" aria-label="Main navigation">
@@ -117,12 +110,6 @@ const pathname = Astro.url.pathname;
     width: 100%;
   }
 
-  @media (min-width: 1201px) {
-    .site-header {
-      height: calc(209.22px - 0.5cm);
-    }
-  }
-
   .site-header::after {
     content: "";
     position: absolute;
@@ -168,26 +155,6 @@ const pathname = Astro.url.pathname;
     text-decoration: none;
     color: inherit;
     width: 100%;
-  }
-
-  .masthead__bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
-    padding-top: 0.1rem;
-    text-decoration: none;
-    color: inherit;
-  }
-
-  .masthead__established {
-    font-family: var(--font-serif);
-    font-size: 0.86rem;
-    font-weight: 400;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--color-ink-muted);
-    white-space: nowrap;
   }
 
   .masthead__rule {
@@ -369,17 +336,6 @@ const pathname = Astro.url.pathname;
 
   .masthead__double-rule span:last-child {
     height: 2px;
-  }
-
-  .masthead__tagline {
-    font-family: var(--font-serif-body);
-    font-size: 1.006rem;
-    font-style: italic;
-    font-weight: 400;
-    color: var(--color-ink-muted);
-    line-height: 1.05;
-    max-width: none;
-    white-space: nowrap;
   }
 
   .masthead:hover .masthead__yan {
@@ -583,24 +539,8 @@ const pathname = Astro.url.pathname;
   }
 
   @media (max-width: 720px) {
-    .masthead__bottom {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.215rem;
-    }
-
-    .masthead__established {
-      text-align: left;
-    }
-
     .masthead__name {
       font-size: clamp(2.294rem, 12.352vw, 3.177rem);
-    }
-
-    .masthead__tagline {
-      font-size: 0.958rem;
-      line-height: 1.15;
-      white-space: normal;
     }
   }
 </style>
