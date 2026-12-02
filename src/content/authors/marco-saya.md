@@ -1,0 +1,4 @@
+---
+name: "Saya, Marco"
+shortBio: "Marco Saya is an Italian poet, writer, publisher, and jazz musician. Born in Buenos Aires in 1953, he spent his early childhood in South America before settling in Milan in 1963, the city where he has lived ever since. His literary publications include the poetry collections *Situazione Temporanea* (Puntoacapo Editrice, 2009) and *Murales* (L’Arca Felice, 2011), as well as contributions to several poetry anthologies. His collection *Situazione Temporanea* received the Nuove Lettere Prize from the Italian Cultural Institute in Naples and the Carver Prize in 2010. In 2012, he founded Marco Saya Edizioni, an independent publishing house devoted to contemporary poetry, which he directed until 2026. Alongside his editorial work, Saya has maintained a long-standing engagement with jazz and literary culture. He currently collaborates with the Piccola Accademia di Poesia in Milan, where he teaches poetic metrics."
+---
