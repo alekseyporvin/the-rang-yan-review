@@ -397,6 +397,26 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.45;
 }
 
+.prose-journal .essay-photo {
+  margin: 2.75rem 0 0;
+}
+
+.prose-journal .essay-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border: 1px solid var(--color-border);
+}
+
+.prose-journal .essay-photo figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--color-ink-muted);
+  margin-top: 0.65rem;
+  line-height: 1.45;
+}
+
 .prose-journal .interview-photo--book {
   max-width: 14.75rem;
   margin: 1.1rem auto 2rem;
@@ -1294,6 +1314,12 @@ h1, h2, h3, h4, h5, h6 {
   background: none;
   border: none;
   color: inherit;
+}
+/* Micah Zevin: tabs stay as gaps, and the line wraps inside the column. */
+.prose-poetry .poem-lines--zevin {
+  white-space: pre-wrap;
+  overflow-x: visible;
+  tab-size: 4;
 }
 /* Takako Arai: indented lines keep their inset when they wrap. */
 @media (max-width: 640px) {

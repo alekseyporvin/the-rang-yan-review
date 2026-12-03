@@ -1,0 +1,5 @@
+---
+name: "Zevin, Micah"
+shortBio: |
+  Micah Zevin is an American poet and librarian based in Jackson Heights, Queens, New York. He received an MFA in Poetry from The New School in 2014. His debut collection, *Metal, Heavy*, was published in 2020 by Poets of Queens Press. Combining the energy and imagery of heavy metal music with political critique, the collection addresses class inequality, neoliberal capitalism, environmental destruction, the precariousness of working-class life, and the psychological pressures of contemporary society. His poems have appeared in *Heavy Feather Review*, *Big Other*, *American Journal of Poetry*, *Five2OneMagazine*, *The Bowery Gothic*, *Newtown Literary Journal*, *Reality Beach*, *Maudlin House*, and other literary publications. Zevin founded and curates The Risk of Discovery Reading Series, a poetry reading and prompt workshop in Queens. His work brings together social observation, linguistic experimentation, dark humour, and an acute awareness of the entanglement between private experience and larger political forces.
+---

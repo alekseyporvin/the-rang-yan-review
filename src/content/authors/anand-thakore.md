@@ -1,0 +1,7 @@
+---
+name: "Thakore, Anand"
+shortBio: |
+  Anand Thakore is an Indian poet and Hindustani classical vocalist born in Mumbai in 1971. His published collections of poetry include *Waking in December* (2001), *Elephant Bathing* (2012), *Mughal Sequence* (2012), *Selected Poems* (2017), *Seven Deaths and Four Scrolls* (2017), and *In Praise of Bone* (2023). His poems and critical essays on poetry and music have appeared in numerous Indian and international journals and anthologies, including *The Bloodaxe Book of Contemporary Indian Poets*, *Sixty Indian Poets*, and *The HarperCollins Book of English Poetry*.
+
+  A classically trained khayal vocalist, Thakore studied with such distinguished musicians as Pandit Satyasheel Deshpande, Ustad Aslam Khan, and Pandit Baban Haldankar of the Agra Gharana. His work as a poet and musician draws on the meeting of different literary and musical traditions, bringing a distinctive attention to rhythm, sound, formal structure, and the expressive possibilities of language. He is the founder of Harbour Line, a publishing collective devoted to poetry and criticism from the Indian subcontinent, and Kshitij, an interactive forum for musicians. He has received a scholarship from India’s Ministry of Human Resource Development and a grant from the Charles Wallace India Trust. He lives in Mumbai, where he writes, performs, composes, and teaches Hindustani classical music.
+---

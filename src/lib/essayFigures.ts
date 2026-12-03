@@ -50,6 +50,10 @@ const essayFigures: Record<string, { src: string; alt: string }> = {
     src: '/images/essays/sandman-postcard.jpg',
     alt: 'A 1900 postcard of a man shaping sand sculptures on the beach at Atlantic City, titled The Sandman.',
   },
+  'dr-fronterizo-or-how-i-learned-to-stop-worrying-and-love-the-border': {
+    src: '/images/essays/barbed-wire-in-the-rings.jpg',
+    alt: 'Barbed wire grown into the rings of a cut tree, in a black and white photograph.',
+  },
 };
 
 export function essayFigure(slug: string) {
