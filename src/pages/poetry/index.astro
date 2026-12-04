@@ -4,6 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
+import { poetryFigure } from '../../lib/poetryFigures';
 
 const allPoems = (await getCollection('poetry', e => !e.data.draft))
   .sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0));
@@ -50,7 +51,9 @@ const filtered = selectedTag
         <p class="no-results">{selectedTag ? 'No poems found for this tag.' : 'No poems published yet.'}</p>
       ) : (
         <div class="articles-list">
-          {filtered.map(poem => (
+          {filtered.map(poem => {
+            const figure = poetryFigure(poem.slug);
+            return (
             <ArticleCard
               title={poem.data.title}
               author={poem.data.author}
@@ -60,8 +63,13 @@ const filtered = selectedTag
               href={`/poetry/${poem.slug}/`}
               tags={poem.data.tags}
               size="large"
+              coverImage={figure?.src}
+              coverAlt={figure?.alt}
+              coverUniform={Boolean(figure)}
+              coverFit="contain"
             />
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

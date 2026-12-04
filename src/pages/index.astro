@@ -5,6 +5,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import { essayFigure } from '../lib/essayFigures';
+import { poetryFigure } from '../lib/poetryFigures';
 
 // Get current issue: newest issue with status: current
 const allIssues = await getCollection('issues');
@@ -178,6 +179,7 @@ function articleHref(a: { collection: string; slug: string }) {
 
 function homeFigure(item: { collection: string; slug: string }) {
   if (item.collection === 'essays') return essayFigure(item.slug);
+  if (item.collection === 'poetry') return poetryFigure(item.slug);
   return homeInterviewFigure[item.slug];
 }
 ---
@@ -303,7 +305,7 @@ function homeFigure(item: { collection: string; slug: string }) {
                       coverImage={figure?.src}
                       coverAlt={figure?.alt}
                       coverUniform={Boolean(figure)}
-                      coverFit={item.collection === 'essays' ? 'contain' : homeInterviewFigure[item.slug]?.fit}
+                      coverFit={item.collection === 'essays' || item.collection === 'poetry' ? 'contain' : homeInterviewFigure[item.slug]?.fit}
                     />
                     );
                   })}
