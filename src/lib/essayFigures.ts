@@ -54,6 +54,10 @@ const essayFigures: Record<string, { src: string; alt: string }> = {
     src: '/images/essays/barbed-wire-in-the-rings.jpg',
     alt: 'Barbed wire grown into the rings of a cut tree, in a black and white photograph.',
   },
+  'fantasy-journalist': {
+    src: '/images/essays/plaster-crescent.jpg',
+    alt: 'A close view of rough white plaster, with a torn black crescent set into the surface.',
+  },
 };
 
 export function essayFigure(slug: string) {
