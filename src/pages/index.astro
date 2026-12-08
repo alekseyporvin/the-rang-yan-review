@@ -6,6 +6,7 @@ import Footer from '../components/Footer.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import { essayFigure } from '../lib/essayFigures';
 import { poetryFigure } from '../lib/poetryFigures';
+import { proseFigure } from '../lib/proseFigures';
 
 // Get current issue: newest issue with status: current
 const allIssues = await getCollection('issues');
@@ -89,6 +90,13 @@ const homeInterviewFigure: Record<string, { src: string; alt: string; width: num
     alt: 'Cover of /face by William Lessard',
     width: 2376,
     height: 3068,
+    fit: 'contain',
+  },
+  'the-dream-hotel-by-laila-lalami': {
+    src: '/images/dream-hotel-cover.jpg',
+    alt: 'Cover of The Dream Hotel by Laila Lalami',
+    width: 339,
+    height: 520,
     fit: 'contain',
   },
   'around-silence': {
@@ -180,6 +188,7 @@ function articleHref(a: { collection: string; slug: string }) {
 function homeFigure(item: { collection: string; slug: string }) {
   if (item.collection === 'essays') return essayFigure(item.slug);
   if (item.collection === 'poetry') return poetryFigure(item.slug);
+  if (item.collection === 'prose') return proseFigure(item.slug);
   return homeInterviewFigure[item.slug];
 }
 ---
@@ -305,7 +314,7 @@ function homeFigure(item: { collection: string; slug: string }) {
                       coverImage={figure?.src}
                       coverAlt={figure?.alt}
                       coverUniform={Boolean(figure)}
-                      coverFit={item.collection === 'essays' || item.collection === 'poetry' ? 'contain' : homeInterviewFigure[item.slug]?.fit}
+                      coverFit={item.collection === 'essays' || item.collection === 'poetry' || item.collection === 'prose' ? 'contain' : homeInterviewFigure[item.slug]?.fit}
                     />
                     );
                   })}

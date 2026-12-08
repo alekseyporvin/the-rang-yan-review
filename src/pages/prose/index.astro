@@ -4,6 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
+import { proseFigure } from '../../lib/proseFigures';
 
 const allProse = (await getCollection('prose', e => !e.data.draft))
   .sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0));
@@ -50,7 +51,9 @@ const filtered = selectedTag
         <p class="no-results">{selectedTag ? 'No prose found for this tag.' : 'No prose published yet.'}</p>
       ) : (
         <div class="articles-list">
-          {filtered.map(piece => (
+          {filtered.map(piece => {
+            const figure = proseFigure(piece.slug);
+            return (
             <ArticleCard
               title={piece.data.title}
               author={piece.data.author}
@@ -61,8 +64,13 @@ const filtered = selectedTag
               href={`/prose/${piece.slug}/`}
               tags={piece.data.tags}
               size="large"
+              coverImage={figure?.src}
+              coverAlt={figure?.alt}
+              coverUniform={Boolean(figure)}
+              coverFit="contain"
             />
-          ))}
+            );
+          })}
         </div>
       )}
     </div>
