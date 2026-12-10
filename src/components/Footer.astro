@@ -57,7 +57,20 @@ const isHome = Astro.url.pathname === '/';
 
     <div class="footer-newsletter">
       <p class="footer-newsletter__label">Newsletter</p>
-      <NewsletterForm />
+      <div class="footer-newsletter__row">
+        <NewsletterForm />
+        <p class="footer-newpages">
+          <a href="https://www.newpages.com">
+            <img
+              src="/images/listed-on-newpages.png"
+              width="300"
+              height="100"
+              border="0"
+              alt="Listed on NewPages"
+            />
+          </a>
+        </p>
+      </div>
     </div>
 
     <div class="footer-bottom">
@@ -75,6 +88,7 @@ const isHome = Astro.url.pathname === '/';
       </span>
       <span class="footer-colophon__established">Est. 2026</span>
     </a>
+
   </div>
 </footer>
 
@@ -182,7 +196,13 @@ const isHome = Astro.url.pathname === '/';
 
   .footer-newsletter {
     padding-top: 2.25rem;
-    max-width: 700px;
+  }
+
+  .footer-newsletter__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.75rem;
   }
 
   .footer-newsletter__label {
@@ -243,10 +263,33 @@ const isHome = Astro.url.pathname === '/';
     white-space: nowrap;
   }
 
+  .footer-newpages {
+    display: flex;
+    flex: 0 0 auto;
+    margin: 0;
+  }
+
+  .footer-newpages img {
+    display: block;
+    width: 300px;
+    height: 100px;
+    max-width: 100%;
+    border: 0;
+  }
+
   @media (max-width: 768px) {
     .footer-inner {
       grid-template-columns: 1fr;
       gap: 2.5rem;
+    }
+
+    .footer-newsletter__row {
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .footer-newsletter__row :global(.formkit-form) {
+      width: 100%;
     }
 
     .footer-nav {
