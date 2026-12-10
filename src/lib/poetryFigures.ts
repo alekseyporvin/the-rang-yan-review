@@ -14,6 +14,22 @@ const poetryFigures: Record<string, { src: string; alt: string }> = {
     src: '/images/poetry/split-plank-face.jpg',
     alt: 'A face seen through a narrow slot in a split plank of charred and pale wood.',
   },
+  'no-one-is-no-one-apparently-and-other-poems': {
+    src: '/images/poetry/scratched-corridor.jpg',
+    alt: 'A scratched black-and-white frame of a person walking a worn corridor, crossed by a bright flare.',
+  },
+  'xia-gui-chinese-landscape-and-other-poems': {
+    src: '/images/poetry/pine-and-broken-wall.jpg',
+    alt: 'A teal wall painted with a pine and mountains, broken open onto a corridor where a figure stands before a red door.',
+  },
+  'working-to-scam-parachutes-and-other-poems': {
+    src: '/images/poetry/collaged-face.jpg',
+    alt: 'A face assembled from torn photographs, newsprint, and street scenes, with riot police along the lower edge.',
+  },
+  'golden-shovel-diagnosis-and-other-poems': {
+    src: '/images/poetry/bedside-daisies.jpg',
+    alt: 'An aged hand on white bedding holds a loose bunch of daisies.',
+  },
 };
 
 export function poetryFigure(slug: string) {
