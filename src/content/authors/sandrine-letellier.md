@@ -1,5 +1,5 @@
 ---
 name: "Letellier, Sandrine"
 shortBio: |
-  Sandrine Letellier is a Montreal-based poet whose work draws inspiration from human nature, music, and the visual arts. She is the author of two self-published poetry collections, *Aftermath* (2022) and *Surges* (2024). Her poems have appeared in *Firewords Magazine*, *Sky Island Journal*, *Aurum Journal*, *Wild Roof Journal*, *Free Verse Revolution*, *Querencia Press*, *The Poetry Cove*, and *The Poetry Lighthouse*, among other publications. She is the founder and Editor-in-Chief of *Azarão Lit Journal*.
+  Sandrine Letellier is a poet and editor from Montreal. Her work has been published in *Antiphony*, *Sontag Mag*, *Shadow and Sax*, *Sky Island journal*, *Pinhole*, *Wild Roof journal*, *Bitter Melon Review* and others. Her chapbook *Urchin* was released in 2025 (Shadow and Sax Press), *Basic Positions* in 2026 (Dancing Girl Press) and her third chapbook *Splay* in 2026 (Shadow and Sax Press). She is the founder and EIC of *Azarão Lit Journal* and an associate editor at *Shadow and Sax*.
 ---
