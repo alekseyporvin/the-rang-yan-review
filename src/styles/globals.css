@@ -946,6 +946,17 @@ h1, h2, h3, h4, h5, h6 {
   margin-top: 0;
   margin-bottom: 0.5em;
 }
+/* Jeremy Fernando: quotations sit right or center; verse stays flush left. */
+.prose-poetry .poem-fernando p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.prose-poetry .poem-fernando .fernando-right {
+  text-align: right;
+}
+.prose-poetry .poem-fernando .fernando-center {
+  text-align: center;
+}
 /* Hollay Ghadery: the poem sits on a Word-white page. Most of the letter is #efefef; a few words stay black. */
 .article-body.container:has(.ghadery-page) {
   max-width: min(100%, 46rem);

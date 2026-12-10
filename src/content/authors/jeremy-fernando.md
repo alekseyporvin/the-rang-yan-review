@@ -1,0 +1,5 @@
+---
+name: "Fernando, Jeremy"
+shortBio: |
+  Jeremy Fernando is a writer, philosopher, and artist whose work explores the intersections of literature, philosophy, and contemporary art. He is the author of more than thirty books published by local and international presses, and his writings have appeared in numerous international journals and magazines, including *3:AM Magazine*, *Berfrois*, *CTheory*, *Electra*, *Entropy*, *Full Bleed*, *Minor Literature[s]*, *Philosophy World Democracy*, *Qui Parle*, and *Voice & Verse Poetry Magazine*. His work has been translated into eleven languages, including Portuguese, Chinese, French, German, Japanese, Korean, and Spanish. Working across multiple artistic media, he has also developed projects in film, music, performance, and visual art, with his work exhibited internationally in Berlin, Buenos Aires, Hong Kong, Vienna, Seoul, and Singapore. He is the General Editor of Delere Press and curator of the thematic magazine *One Imperative*. He is also the Jean Baudrillard Fellow at The European Graduate School.
+---

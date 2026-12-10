@@ -10,6 +10,10 @@ const poetryFigures: Record<string, { src: string; alt: string }> = {
     src: '/images/poetry/wet-street-silhouette.jpg',
     alt: 'A woman in silhouette on a wet night street, standing in red light among blurred figures and teal light trails.',
   },
+  'i-want-to-be-indifferent-to-myself': {
+    src: '/images/poetry/split-plank-face.jpg',
+    alt: 'A face seen through a narrow slot in a split plank of charred and pale wood.',
+  },
 };
 
 export function poetryFigure(slug: string) {
