@@ -6,6 +6,10 @@ const proseFigures: Record<string, { src: string; alt: string }> = {
     src: '/images/prose/blue-ink-nib.jpg',
     alt: 'A metal nib releasing a thread of blue ink onto a pale, fibrous surface.',
   },
+  'ill-never-get-over-the-death-of-my-mother': {
+    src: '/images/prose/portrait-and-chrysanthemums.jpg',
+    alt: 'A person in a white cable-knit sweater holds white chrysanthemums, a framed portrait of a woman in place of their head.',
+  },
 };
 
 export function proseFigure(slug: string) {
