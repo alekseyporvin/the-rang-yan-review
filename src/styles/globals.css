@@ -1097,6 +1097,11 @@ h1, h2, h3, h4, h5, h6 {
   font-style: italic;
   margin: 0 0 1.6em;
 }
+.prose-poetry p.poem-tr {
+  margin-top: 1.15em;
+  margin-bottom: 0;
+  font-size: 0.95rem;
+}
 .prose-poetry .poem-alt-indent p {
   margin: 0;
 }

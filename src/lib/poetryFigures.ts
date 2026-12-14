@@ -42,6 +42,18 @@ const poetryFigures: Record<string, { src: string; alt: string }> = {
     src: '/images/poetry/pigeons-around-a-feathered-figure.jpg',
     alt: 'A seated figure in a floral shirt and red apron, their head a cloud of feathers, among white pigeons, flowers, and a blue wooden wall.',
   },
+  'counting-and-other-poems': {
+    src: '/images/poetry/child-and-leaf-bouquet.jpg',
+    alt: 'A child in a pale coat stands on a dirt path, their head hidden by a wide bouquet of leaves and flowers.',
+  },
+  'chronicles-of-the-plastic-bag-and-other-poems': {
+    src: '/images/poetry/red-cart-in-the-landfill.jpg',
+    alt: 'A person in a dark coat pushes a red shopping cart across a landfill, while loose papers and birds drift through the fog.',
+  },
+  'astronomical-winter-and-other-poems': {
+    src: '/images/poetry/astronaut-in-the-arcade.jpg',
+    alt: 'An astronaut in a worn white suit carries a small suitcase down a sunlit arcade, among people in mid-century clothes on a checkered floor.',
+  },
 };
 
 export function poetryFigure(slug: string) {

@@ -7,6 +7,7 @@ import ArticleCard from '../components/ArticleCard.astro';
 import { essayFigure } from '../lib/essayFigures';
 import { poetryFigure } from '../lib/poetryFigures';
 import { proseFigure } from '../lib/proseFigures';
+import { withTitleItalics } from '../lib/journal';
 
 // Get current issue: newest issue with status: current
 const allIssues = await getCollection('issues');
@@ -37,9 +38,9 @@ const currentIssueArticles = currentIssueSlug
 const latestEssays = (await getCollection('essays', e => !e.data.draft))
   .sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0))
   .slice(0, 2);
-const latestPoetry = (await getCollection('poetry', e => !e.data.draft))
-  .sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0))
-  .slice(0, 2);
+const allPoetry = (await getCollection('poetry', e => !e.data.draft))
+  .sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0));
+const latestPoetry = allPoetry.slice(0, 2);
 const latestProse = (await getCollection('prose', e => !e.data.draft))
   .sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0))
   .slice(0, 2);
@@ -49,6 +50,17 @@ const latestCriticism = (await getCollection('criticism', e => !e.data.draft))
 const interviewPool = (await getCollection('interviews', e => !e.data.draft))
   .sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0));
 const leadInterview = interviewPool.find(item => item.data.previewImage);
+const authors = await getCollection('authors');
+function publicName(slug: string | undefined) {
+  const stored = authors.find(author => author.slug === slug)?.data.name ?? '';
+  const comma = stored.indexOf(',');
+  if (comma === -1) return stored;
+  const last = stored.slice(0, comma).trim();
+  const first = stored.slice(comma + 1).trim();
+  return first ? `${first} ${last}` : stored;
+}
+const intervieweeName = publicName(leadInterview?.data.relatedAuthorSlugs?.[0]);
+const interviewerName = leadInterview?.data.author ?? '';
 const latestInterviews = interviewPool
   .filter(item => item.slug !== leadInterview?.slug)
   .slice(0, 2);
@@ -114,6 +126,44 @@ const homeInterviewFigure: Record<string, { src: string; alt: string; width: num
     fit: 'contain',
   },
 };
+
+const featureEssays = await getCollection('essays', e => !e.data.draft);
+const featureOrder = [
+  { collection: 'poetry', slug: 'astronomical-winter-and-other-poems', label: 'Poetry' },
+  { collection: 'interviews', slug: 'adeena-karasick-sonic-warfare', label: 'Interview' },
+  { collection: 'poetry', slug: 'counting-and-other-poems', label: 'Poetry' },
+  { collection: 'essays', slug: 'dr-fronterizo-or-how-i-learned-to-stop-worrying-and-love-the-border', label: 'Essay' },
+  { collection: 'poetry', slug: 'small-glass-box-and-other-poems', label: 'Poetry' },
+] as const;
+const featurePools = {
+  poetry: allPoetry,
+  interviews: interviewPool,
+  essays: featureEssays,
+};
+function featureFigure(collection: 'poetry' | 'interviews' | 'essays', slug: string) {
+  if (collection === 'poetry') return poetryFigure(slug);
+  if (collection === 'essays') return essayFigure(slug);
+  if (slug === 'adeena-karasick-sonic-warfare') {
+    return {
+      src: '/images/interviews/adeena-karasick-preview.jpg',
+      alt: 'Adeena Karasick smiling on a rooftop, a microphone in the foreground and brick buildings behind her.',
+    };
+  }
+  return undefined;
+}
+const featureItems = featureOrder.flatMap(slot => {
+  const entry = featurePools[slot.collection].find(item => item.slug === slot.slug);
+  if (!entry) return [];
+  const interviewee = slot.collection === 'interviews'
+    ? publicName(entry.data.relatedAuthorSlugs?.[0])
+    : '';
+  return [{
+    label: slot.label,
+    entry,
+    author: interviewee || entry.data.author,
+    figure: featureFigure(slot.collection, slot.slug),
+  }];
+});
 
 const raeFigure = leadInterview ? homeInterviewFigure[leadInterview.slug] : undefined;
 const latestConversations = (await getCollection('conversation-with', e => !e.data.draft))
@@ -221,25 +271,49 @@ function homeFigure(item: { collection: string; slug: string }) {
         <hr class="section-divider" />
         <section class="home-interview" aria-labelledby="home-interview-heading">
           <div class="container">
-            <a class="home-interview__link" href={articleHref(leadInterview)}>
-              <figure class="home-interview__figure">
-                <img
-                  src={raeFigure.src}
-                  alt={raeFigure.alt}
-                  width={raeFigure.width}
-                  height={raeFigure.height}
-                  decoding="async"
-                />
-              </figure>
-              <div class="home-interview__text">
-                <p class="category-label">Interview</p>
-                <h2 id="home-interview-heading" class="home-interview__title">
-                  {leadInterview.data.title}
-                </h2>
-                <p class="home-interview__dek">{leadInterview.data.excerpt}</p>
-                <span class="home-interview__more">Read the interview →</span>
+            <div class="home-feature__row">
+              <div class="home-feature__lead">
+                <p class="category-label home-feature__kicker">Interview</p>
+                <a class="home-interview__link" href={articleHref(leadInterview)}>
+                  <h2 id="home-interview-heading" class="home-interview__name">{intervieweeName}</h2>
+                  <p class="home-interview__subject">{leadInterview.data.title}</p>
+                  <p class="home-interview__by">{interviewerName}</p>
+                  <figure class="home-interview__figure">
+                    <img
+                      src={raeFigure.src}
+                      alt={raeFigure.alt}
+                      width={raeFigure.width}
+                      height={raeFigure.height}
+                      decoding="async"
+                    />
+                  </figure>
+                </a>
               </div>
-            </a>
+              {featureItems.length > 0 && (
+                <aside class="home-feature__aside" aria-label="Also published">
+                  {featureItems.map(item => (
+                    <a class="home-feature__item" href={articleHref(item.entry)}>
+                      {item.figure && (
+                        <img
+                          class="home-feature__photo"
+                          src={item.figure.src}
+                          alt={item.figure.alt}
+                          width="768"
+                          height="1024"
+                          decoding="async"
+                        />
+                      )}
+                      <span class="home-feature__copy">
+                        <span class="category-label">{item.label}</span>
+                        <span class="home-feature__title" set:html={withTitleItalics(item.entry.data.title)} />
+                        <span class="home-feature__dek" set:html={withTitleItalics(item.entry.data.excerpt)} />
+                        <span class="home-feature__author">{item.author}</span>
+                      </span>
+                    </a>
+                  ))}
+                </aside>
+              )}
+            </div>
           </div>
         </section>
       </>
@@ -938,6 +1012,139 @@ function homeFigure(item: { collection: string; slug: string }) {
     padding: 3.6rem 0 3.85rem;
   }
 
+  .home-feature__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(20rem, 27.5rem);
+    gap: 2rem 2.75rem;
+    align-items: start;
+  }
+
+  .home-feature__kicker {
+    margin: 0 0 0.35rem;
+  }
+
+  .home-feature__lead .home-interview__link {
+    display: block;
+    max-width: none;
+    margin: 0;
+  }
+
+  .home-interview__name {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: clamp(2.4rem, 4.2vw, 3.35rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: var(--color-ink);
+    margin: 0 0 0.3rem;
+  }
+
+  .home-interview__subject {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    max-width: 18em;
+    margin: 0 0 0.4rem;
+  }
+
+  .home-interview__by {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.3;
+    color: var(--color-ink);
+    margin: 0 0 0.85rem;
+  }
+
+  .home-feature__lead .home-interview__figure {
+    width: 70%;
+    margin: 0;
+  }
+
+  .home-interview__link:hover .home-interview__name {
+    color: var(--color-burgundy);
+  }
+
+  .home-feature__aside {
+    border-left: 3px solid var(--color-burgundy);
+    padding-left: 1.35rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .home-feature__item {
+    display: grid;
+    grid-template-columns: 7.75rem minmax(0, 1fr);
+    gap: 0.85rem;
+    align-items: start;
+    padding: 0.95rem 0;
+    border-top: 1px solid var(--color-border);
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .home-feature__item:first-child {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .home-feature__item:last-child {
+    padding-bottom: 0;
+  }
+
+  .home-feature__photo {
+    display: block;
+    width: 7.75rem;
+    height: 10.35rem;
+    object-fit: contain;
+    background: #efeae0;
+    border: 1px solid rgba(26, 25, 22, 0.08);
+  }
+
+  .home-feature__copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .home-feature__title {
+    font-family: var(--font-serif);
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: var(--color-ink);
+    margin: 0.3rem 0 0.25rem;
+  }
+
+  .home-feature__dek {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-family: var(--font-serif-body);
+    font-style: italic;
+    font-size: 0.9rem;
+    line-height: 1.35;
+    color: var(--color-ink-secondary);
+    margin: 0 0 0.35rem;
+  }
+
+  .home-feature__author {
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-ink);
+  }
+
+  .home-feature__item:hover .home-feature__title {
+    color: var(--color-burgundy);
+  }
+
   .home-interview__link {
     display: grid;
     grid-template-columns: minmax(15rem, 22.5rem) minmax(0, 1fr);
@@ -1017,6 +1224,21 @@ function homeFigure(item: { collection: string; slug: string }) {
     margin-top: 2.25rem;
   }
 
+  @media (max-width: 980px) {
+    .home-feature__row {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .home-feature__aside {
+      border-left: none;
+      border-top: 3px solid var(--color-burgundy);
+      padding-left: 0;
+      padding-top: 1.25rem;
+    }
+
+  }
+
   @media (max-width: 768px) {
     .home-interview {
       padding: 2.6rem 0 2.85rem;
@@ -1026,6 +1248,10 @@ function homeFigure(item: { collection: string; slug: string }) {
       grid-template-columns: 1fr;
       gap: 1.35rem;
       max-width: 22rem;
+    }
+
+    .home-feature__lead .home-interview__link {
+      max-width: none;
     }
   }
 </style>
