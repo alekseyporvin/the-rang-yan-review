@@ -1,0 +1,5 @@
+---
+name: "Bond, Bruce"
+shortBio: |
+  Bruce Bond is the author of thirty-seven books of poetry, including *The Plural of Water* (Louisiana State University Press, 2026), *The Dove of the Morning News* (University of Nevada Press, 2024), *Lunette* (Green Linden Press, 2024), *Vault* (Ashland Poetry Press, 2023), and *Invention of the Wilderness* (Louisiana State University Press, 2023). He is also the author of two books of literary criticism, *Immanent Distance: Poetry and the Metaphysics of the Near at Hand* and *Plurality and the Poetics of Self*. His numerous honors include the Juniper Prize, the New Criterion Poetry Prize, the Crab Orchard Book Prize, the Nicholas Schaffner Award for Literature in Music, and fellowships from the National Endowment for the Arts and the Texas Institute for the Arts. His poems have appeared in *The Best American Poetry* on seven occasions. He is Regents Professor Emeritus of English at the University of North Texas and also performs jazz and classical guitar in the Dallas–Fort Worth area.
+---

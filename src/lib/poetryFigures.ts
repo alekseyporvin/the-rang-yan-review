@@ -30,6 +30,18 @@ const poetryFigures: Record<string, { src: string; alt: string }> = {
     src: '/images/poetry/bedside-daisies.jpg',
     alt: 'An aged hand on white bedding holds a loose bunch of daisies.',
   },
+  'small-glass-box-and-other-poems': {
+    src: '/images/poetry/underwater-branches.jpg',
+    alt: 'Bare branches underwater, crossed by gold light rays in green water, with bubbles near the surface.',
+  },
+  'underneath-a-blueberry-skin': {
+    src: '/images/poetry/white-dress-avenue.jpg',
+    alt: 'A woman in a white dress walks away through a wet city canyon, the avenue reflected beneath her between dark buildings.',
+  },
+  'chimera-and-other-poems': {
+    src: '/images/poetry/pigeons-and-feathers.jpg',
+    alt: 'A seated figure in a floral shirt and red apron, their head a cloud of feathers, among white pigeons, flowers, and a blue wooden wall.',
+  },
 };
 
 export function poetryFigure(slug: string) {
