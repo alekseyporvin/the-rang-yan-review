@@ -39,7 +39,7 @@ const poetryFigures: Record<string, { src: string; alt: string }> = {
     alt: 'A woman in a white dress walks away through a wet city canyon, the avenue reflected beneath her between dark buildings.',
   },
   'chimera-and-other-poems': {
-    src: '/images/poetry/pigeons-and-feathers.jpg',
+    src: '/images/poetry/pigeons-around-a-feathered-figure.jpg',
     alt: 'A seated figure in a floral shirt and red apron, their head a cloud of feathers, among white pigeons, flowers, and a blue wooden wall.',
   },
 };
