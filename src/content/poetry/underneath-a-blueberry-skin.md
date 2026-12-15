@@ -23,7 +23,7 @@ tears.</p>
 <p class="brinsley-star">*</p>
 
 <p>Crack you open, I want to.<br />
-Whatever nut holds my world safe, I want to crack it all the way to dangerous.<br />
+Whatever nut holds my world safe, I want to split it all the way to dangerous.<br />
 I ask dares of those I don’t know.<br />
 Too long it’s been, since the last jumpstart to a streetlight.<br />
 Smile me into it, an initiation into occult knowledge far from a psychologist’s office.</p>
@@ -38,7 +38,7 @@ Smile me into it, an initiation into occult knowledge far from a psychologist’
 
 <p class="brinsley-star">*</p>
 
-<p>Still struck by the ease with which I slip into dishonesty so familiar. Fine, I’m fine. Yes, I know where to go. I have plans, don’t worry, it’s that I’m tired. I came from somewhere, there was a friend there. All of it met with identical stares. To be with people I’ve never met. Aching. I’ve made choices to turn away. Or am I only beginning to turn? I watch a set of invisible hands rip open a festering scar, after I say I’m looking for someone new. But, new’s so distant. Not being around others all the time isn’t a sign of loneliness, only becoming a Google Map without its AI-monitored stalker.</p>
+<p>Still struck by the ease with which I slip into dishonesty so familiar. Fine, I’m fine. Yes, I know where to go. I have plans, don’t worry, it’s that I’m tired. I came from somewhere, there was a friend there. All of it met with identical stares. Aching. I’ve made choices to turn away. Or am I only beginning to turn? I watch a set of invisible hands rip open a festering scar, after I say I’m looking for someone new. But, new’s so distant. Not being around others all the time isn’t a sign of loneliness, only becoming a Google Map without its AI-monitored stalker.</p>
 
 <p class="brinsley-star">*</p>
 
