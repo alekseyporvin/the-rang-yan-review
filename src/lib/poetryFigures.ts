@@ -50,6 +50,26 @@ const poetryFigures: Record<string, { src: string; alt: string }> = {
     src: '/images/poetry/red-cart-in-the-landfill.jpg',
     alt: 'A person in a dark coat pushes a red shopping cart across a landfill, while loose papers and birds drift through the fog.',
   },
+  'seven-poems': {
+    src: '/images/poetry/bark-blossom-collage.jpg',
+    alt: 'A collage of tree bark and ivy, strips of black-and-white forest, and a branch of pale blossoms across torn paper, with orange flowers along the lower edge.',
+  },
+  'four-poems-subramania-bharati': {
+    src: '/images/poetry/woman-in-the-ruined-window.jpg',
+    alt: 'A woman sits on rubble inside a broken wall, looking out over a city buried in dust and towering cloud.',
+  },
+  'america': {
+    src: '/images/poetry/eye-under-the-flag.jpg',
+    alt: 'A close view of a blue eye under grains of sand, with the stripes and stars of an American flag laid across the skin.',
+  },
+  'tasting-the-earth': {
+    src: '/images/poetry/red-vines-on-the-arch.jpg',
+    alt: 'A figure in white stands on steps beneath a stone arch wrapped in red vines, with storm clouds beyond and molten ground in the foreground.',
+  },
+  'sons-of-belial': {
+    src: '/images/poetry/portrait-over-the-crowd.jpg',
+    alt: 'A woman\'s portrait is laid over crowds in caps and long coats, a burning street, and the facade of a columned building.',
+  },
   'astronomical-winter-and-other-poems': {
     src: '/images/poetry/astronaut-in-the-arcade.jpg',
     alt: 'An astronaut in a worn white suit carries a small suitcase down a sunlit arcade, among people in mid-century clothes on a checkered floor.',
