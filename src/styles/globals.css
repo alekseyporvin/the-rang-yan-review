@@ -1350,6 +1350,12 @@ h1, h2, h3, h4, h5, h6 {
   border: none;
   color: inherit;
 }
+/* Shontay Luna: the wind is a drawn block of slashes, kept on one line and set tight. */
+.prose-poetry .poem-lines--luna .luna-gust {
+  display: block;
+  white-space: pre;
+  line-height: 1.15;
+}
 /* Micah Zevin: tabs stay as gaps, and the line wraps inside the column. */
 .prose-poetry .poem-lines--zevin {
   white-space: pre-wrap;

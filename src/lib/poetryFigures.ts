@@ -2,6 +2,10 @@ import { statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const poetryFigures: Record<string, { src: string; alt: string }> = {
+  'i-wait-and-other-poems': {
+    src: '/images/poetry/hand-against-the-glass.jpg',
+    alt: 'A hand reaches toward sunlit glass, another hand farther out, as a person walks away between an apartment block and tall trees.',
+  },
   'the-weather-in-all-our-matters-and-other-poems': {
     src: '/images/poetry/balloon-above-the-fence.jpg',
     alt: 'A person seen from behind at a fence, under a pale balloon and vertical bands of cloud and shadow.',
@@ -57,6 +61,10 @@ const poetryFigures: Record<string, { src: string; alt: string }> = {
   'four-poems-subramania-bharati': {
     src: '/images/poetry/woman-in-the-ruined-window.jpg',
     alt: 'A woman sits on rubble inside a broken wall, looking out over a city buried in dust and towering cloud.',
+  },
+  'your-pain-and-other-poems': {
+    src: '/images/poetry/swallows-in-a-blue-sky.jpg',
+    alt: 'Swallows cross a pale blue sky, one sharp in the center and the others blurred toward the edges.',
   },
   'america': {
     src: '/images/poetry/eye-under-the-flag.jpg',
