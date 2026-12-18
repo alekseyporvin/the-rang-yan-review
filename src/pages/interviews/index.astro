@@ -59,7 +59,7 @@ const filtered = selectedTag
               excerpt={interview.data.excerpt}
               href={`/interviews/${interview.slug}/`}
               tags={interview.data.tags}
-              coverImage={interview.data.previewImage}
+              coverImage={interview.data.previewImage || interview.data.coverImage}
               size="large"
             />
           ))}

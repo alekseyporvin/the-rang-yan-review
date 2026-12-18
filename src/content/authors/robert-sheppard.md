@@ -1,0 +1,5 @@
+---
+name: "Sheppard, Robert"
+shortBio: |
+  Robert Sheppard is a poet and critic, based in Liverpool, UK. He is emeritus professor of Poetry and Poetics at Edge Hill University, UK. His most recent book is a collaboration with the photographer Trev Eales. His poems accompanying photographs of the Lake District deal with the post-industrial landscape depicted, weave a narrative about extended mind into the largely perceptual lyric sequence. *Holme Fell* is published by Knives Forks and Spoons Press. Before that, *Elle: a verse novel*, a work of textual manipulations of the novel Bunuel used to structure his film *Belle de Jour*, and transposing the action to 1960s Brighton, demonstrates the opposite pole of his work. Broken Sleep publish *Elle* but Shearsman Books publish the largest number of his works, amongst them a selected poems, *History or Sleep*, and his most recent critical volume, *The Necessity of Poetics*, which collects his writings in, and about, writerly poetics as an anticipatory discourse.   He blogs regularly at [www.robertsheppard.blogspot.com](https://www.robertsheppard.blogspot.com).
+---

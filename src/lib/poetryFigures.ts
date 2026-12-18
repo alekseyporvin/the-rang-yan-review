@@ -2,6 +2,10 @@ import { statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const poetryFigures: Record<string, { src: string; alt: string }> = {
+  wormholes: {
+    src: '/images/poetry/two-faces-over-the-red-hall.jpg',
+    alt: 'Two faces of printed text loom over a red auditorium, a lone figure seated in a white glare at the front, and rows of people in the seats.',
+  },
   'i-wait-and-other-poems': {
     src: '/images/poetry/hand-against-the-glass.jpg',
     alt: 'A hand reaches toward sunlit glass, another hand farther out, as a person walks away between an apartment block and tall trees.',
