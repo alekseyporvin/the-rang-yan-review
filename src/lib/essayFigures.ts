@@ -2,6 +2,10 @@ import { statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const essayFigures: Record<string, { src: string; alt: string }> = {
+  'cold-reading': {
+    src: '/images/essays/stacked-books-with-a-blue-edge.jpg',
+    alt: 'A stack of worn books, mostly black and white, with one bright blue page edge in the middle.',
+  },
   'law-and-literature-before-disaster': {
     src: '/images/essays/figures-in-white-with-red-marks.jpg',
     alt: 'Figures in white robes stand in a pale field, with red marks across the cloth and a map-like pattern behind them.',
