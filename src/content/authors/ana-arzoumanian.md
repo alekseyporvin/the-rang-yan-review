@@ -1,0 +1,5 @@
+---
+name: "Arzoumanian, Ana"
+shortBio: |
+  Ana Arzoumanian is an Argentine poet, essayist, novelist, translator, and lawyer based in Buenos Aires. Her extensive literary work spans poetry, fiction, and critical writing, with recurring engagements with historical memory, political violence, genocide, disappearance, and the relationship between the body and structures of power. Her books include the poetry collections *Káukasos*, *La Jesenská*, and *Cuando todo acabe todo acabará*, the prose works *Juana I* and *Mar Negro*, and the essays *El depósito humano: una geografía de la desaparición* and *Hacer violencia. El régimen insurrecto en el arte*. A former professor of Philosophy of Law, she has also taught creative writing and translated works from English, French, and Armenian. Her work has appeared in English translation, including *Juana I*, published by Kenning Editions in 2018. She collaborated on the documentary *A Dialogue Without Borders*, which addresses the Armenian Genocide and the disappearances under Argentina’s military dictatorship.
+---

@@ -2,6 +2,14 @@ import { statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const poetryFigures: Record<string, { src: string; alt: string }> = {
+  'juana-i': {
+    src: '/images/poetry/figure-among-the-stone-ruins.jpg',
+    alt: 'A translucent figure in a headscarf stands among stone ruins and carved walls, warm light passing through the body.',
+  },
+  'kaukasos-fragment': {
+    src: '/images/poetry/figure-among-the-stone-ruins.jpg',
+    alt: 'A translucent figure in a headscarf stands among stone ruins and carved walls, warm light passing through the body.',
+  },
   wormholes: {
     src: '/images/poetry/two-faces-over-the-red-hall.jpg',
     alt: 'Two faces of printed text loom over a red auditorium, a lone figure seated in a white glare at the front, and rows of people in the seats.',

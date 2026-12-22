@@ -355,7 +355,7 @@ function homeFigure(item: { collection: string; slug: string }) {
                   coverImage={figure?.src}
                   coverAlt={figure?.alt}
                   coverUniform={Boolean(figure)}
-                  coverFit="contain"
+                  coverFit="cover"
                 />
                 );
               })}
@@ -395,7 +395,7 @@ function homeFigure(item: { collection: string; slug: string }) {
                       coverImage={figure?.src}
                       coverAlt={figure?.alt}
                       coverUniform={Boolean(figure)}
-                      coverFit={item.collection === 'essays' || item.collection === 'poetry' || item.collection === 'prose' ? 'contain' : homeInterviewFigure[item.slug]?.fit}
+                      coverFit="cover"
                     />
                     );
                   })}
@@ -1106,7 +1106,8 @@ function homeFigure(item: { collection: string; slug: string }) {
     display: block;
     width: 7.75rem;
     height: 10.35rem;
-    object-fit: contain;
+    object-fit: cover;
+    object-position: center center;
     background: #efeae0;
     border: 1px solid rgba(26, 25, 22, 0.08);
   }

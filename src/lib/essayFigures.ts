@@ -2,6 +2,10 @@ import { statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const essayFigures: Record<string, { src: string; alt: string }> = {
+  'law-and-literature-before-disaster': {
+    src: '/images/essays/figures-in-white-with-red-marks.jpg',
+    alt: 'Figures in white robes stand in a pale field, with red marks across the cloth and a map-like pattern behind them.',
+  },
   'olfactory-writing': {
     src: '/images/essays/perfume-seller.jpg',
     alt: 'A painted scene of two men with perfume bottles, one standing and one seated beneath a red awning.',
