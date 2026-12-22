@@ -3,7 +3,7 @@ title: "*The Dream Hotel* by Laila Lalami"
 author: "Elisabeth Ang"
 authorSlug: "elisabeth-ang"
 date: 2026-12-08
-excerpt: "Through Laila Lalami’s The Dream Hotel, this review examines predictive justice as an ideological instrument of capitalist social control, exposing how algorithmic surveillance, the privatisation of state power, and the commodification of human experience transform individual subjectivity into a site of institutional discipline, economic extraction, and manufactured criminality."
+excerpt: "Through Laila Lalami’s *The Dream Hotel*, this review examines predictive justice as an ideological instrument of capitalist social control, exposing how algorithmic surveillance, the privatisation of state power, and the commodification of human experience transform individual subjectivity into a site of institutional discipline, economic extraction, and manufactured criminality."
 coverImage: "/images/dream-hotel-cover.jpg"
 previewImage: "/images/dream-hotel-cover.jpg"
 tags:

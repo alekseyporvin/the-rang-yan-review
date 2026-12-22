@@ -3,7 +3,7 @@ title: "The Meeting"
 author: "Hutchins Hapgood"
 authorSlug: "hutchins-hapgood"
 date: 1909-01-01
-excerpt: "A fragment — one chapter from the book An Anarchist Woman (1909)."
+excerpt: "A fragment — one chapter from the book *An Anarchist Woman* (1909)."
 tags:
   - anarchism
   - prose

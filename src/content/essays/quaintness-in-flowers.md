@@ -3,7 +3,7 @@ title: "Quaintness in Flowers"
 author: "Henry S. Salt"
 authorSlug: "henry-s-salt"
 date: 1922-01-01
-excerpt: "From The Call of the Wildflower — on orchids, snapdragons, perfoliates, and the fritillary's strange charm."
+excerpt: "From *The Call of the Wildflower* — on orchids, snapdragons, perfoliates, and the fritillary's strange charm."
 tags:
   - nature
   - flowers

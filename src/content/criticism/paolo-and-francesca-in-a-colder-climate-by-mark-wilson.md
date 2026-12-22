@@ -3,7 +3,7 @@ title: "*Paolo and Francesca in a Colder Climate* by Mark Wilson"
 author: "Julia Gaze"
 authorSlug: "julia-gaze"
 date: 2026-12-22
-excerpt: "Mark Wilson’s Paolo and Francesca in a Colder Climate reclaims elegy as a practice of collective memory and resistance to the atomisation of human existence, locating in the shared labour of language, love, and remembrance a fragile counterforce to the alienation of contemporary capitalist society. Julia Gaze’s review examines how Wilson’s collection makes elegy a philosophical inquiry into the persistence of love, the limits of language, and poetry’s capacity to sustain a dialogue between the living and the dead."
+excerpt: "Mark Wilson’s *Paolo and Francesca in a Colder Climate* reclaims elegy as a practice of collective memory and resistance to the atomisation of human existence, locating in the shared labour of language, love, and remembrance a fragile counterforce to the alienation of contemporary capitalist society. Julia Gaze’s review examines how Wilson’s collection makes elegy a philosophical inquiry into the persistence of love, the limits of language, and poetry’s capacity to sustain a dialogue between the living and the dead."
 coverImage: "/images/paolo-and-francesca-cover.jpg"
 previewImage: "/images/paolo-and-francesca-cover.jpg"
 tags:

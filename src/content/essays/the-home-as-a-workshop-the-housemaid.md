@@ -3,7 +3,7 @@ title: "The Home as a Workshop: The Housemaid"
 author: "Charlotte Perkins Gilman"
 authorSlug: "charlotte-perkins-gilman"
 date: 1903-01-01
-excerpt: "From The Home: Its Work and Influence — on domestic service, celibacy, and the waste of household industry."
+excerpt: "From *The Home: Its Work and Influence* — on domestic service, celibacy, and the waste of household industry."
 tags:
   - feminism
   - labour
