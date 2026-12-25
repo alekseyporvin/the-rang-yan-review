@@ -94,6 +94,26 @@ const poetryFigures: Record<string, { src: string; alt: string }> = {
     src: '/images/poetry/astronaut-in-the-arcade.jpg',
     alt: 'An astronaut in a worn white suit carries a small suitcase down a sunlit arcade, among people in mid-century clothes on a checkered floor.',
   },
+  'i-sinner-and-other-poems': {
+    src: '/images/poetry/figure-in-the-bright-doorway.jpg',
+    alt: 'A blurred figure in a dark coat walks through a bright doorway, the wall and floor streaked with motion.',
+  },
+  'lightbulb-and-true-existence': {
+    src: '/images/poetry/hanging-pink-camellia.jpg',
+    alt: 'A pink camellia hangs against a scratched green surface, with dark leaves and a faint red reflection.',
+  },
+  'panoramas-and-other-poems': {
+    src: '/images/poetry/televisions-against-the-wall.jpg',
+    alt: 'Old televisions, an organ, a typewriter, and a red armchair stand against a weathered concrete wall.',
+  },
+  'to-cid-corman-and-other-poems': {
+    src: '/images/poetry/seated-figure-in-the-stone-arch.jpg',
+    alt: 'A seated figure looks out through a stone arch over still water and distant hills.',
+  },
+  'from-plain-language': {
+    src: '/images/poetry/corridor-of-handwritten-walls.jpg',
+    alt: 'A sunlit corridor whose walls, doors, and floor are covered in dense black handwriting.',
+  },
 };
 
 export function poetryFigure(slug: string) {
