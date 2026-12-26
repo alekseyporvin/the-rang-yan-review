@@ -114,6 +114,10 @@ const poetryFigures: Record<string, { src: string; alt: string }> = {
     src: '/images/poetry/corridor-of-handwritten-walls.jpg',
     alt: 'A sunlit corridor whose walls, doors, and floor are covered in dense black handwriting.',
   },
+  'confusio-linguarum-and-the-audacity-of-my-arrogance': {
+    src: '/images/poetry/people-behind-the-fence.jpg',
+    alt: 'A crowd of adults and children stands behind a chain-link fence topped with barbed wire.',
+  },
 };
 
 export function poetryFigure(slug: string) {
