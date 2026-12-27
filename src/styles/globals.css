@@ -1948,6 +1948,73 @@ h1, h2, h3, h4, h5, h6 {
   width: calc(1360 / 26 * 0.72em);
 }
 
+.article-body.container:has(.poem-call) {
+  max-width: min(100%, 46rem);
+  container-type: inline-size;
+}
+.prose-poetry .poem-call {
+  --poem-call-measure: 34rem;
+  margin: 0;
+  font-family: Calibri, Carlito, "Segoe UI", sans-serif;
+  width: min(100%, var(--poem-call-measure));
+  zoom: min(1, calc(100cqi / var(--poem-call-measure)));
+}
+.prose-poetry .poem-call + .poem-call {
+  margin-top: 3.25rem;
+}
+.prose-poetry .poem-call-score {
+  margin: 0 0 1.35rem;
+}
+.prose-poetry .poem-call-score img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.prose-poetry .poem-call-head {
+  display: grid;
+  grid-template-columns: 4.6rem minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.85rem;
+  margin: 0 0 1.15rem;
+}
+.prose-poetry .poem-call-head img {
+  display: block;
+  width: 3.35rem;
+  height: auto;
+}
+.prose-poetry .poem-call-title,
+.prose-poetry .poem-call-credit,
+.prose-poetry .poem-call-line {
+  margin: 0;
+  font-family: inherit;
+}
+.prose-poetry .poem-call-title {
+  font-size: 12pt;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+.prose-poetry .poem-call-credit {
+  margin-top: 0.2rem;
+  font-size: 12pt;
+  font-style: italic;
+  line-height: 1.25;
+  text-align: center;
+}
+.prose-poetry .poem-call-body {
+  margin-left: 1.7rem;
+}
+.prose-poetry .poem-call-line {
+  white-space: pre;
+  line-height: normal;
+}
+.prose-poetry .poem-call-line em {
+  font-style: italic;
+}
+.prose-poetry .poem-call-gap {
+  margin: 0;
+}
+
 /* Utility classes */
 .container {
   max-width: 1200px;

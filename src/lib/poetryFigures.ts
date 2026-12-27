@@ -118,6 +118,10 @@ const poetryFigures: Record<string, { src: string; alt: string }> = {
     src: '/images/poetry/people-behind-the-fence.jpg',
     alt: 'A crowd of adults and children stands behind a chain-link fence topped with barbed wire.',
   },
+  'the-call-and-body-meta': {
+    src: '/images/poetry/gold-temple-under-a-radiant-figure.jpg',
+    alt: 'A gold architectural vision of a temple, a radiant figure above it, and figures gathered on a gridded plain.',
+  },
 };
 
 export function poetryFigure(slug: string) {
