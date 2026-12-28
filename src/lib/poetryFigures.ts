@@ -122,6 +122,14 @@ const poetryFigures: Record<string, { src: string; alt: string }> = {
     src: '/images/poetry/gold-temple-under-a-radiant-figure.jpg',
     alt: 'A gold architectural vision of a temple, a radiant figure above it, and figures gathered on a gridded plain.',
   },
+  'love-death-dealing-chameleon-and-other-poems': {
+    src: '/images/poetry/marble-bust-of-sappho.jpg',
+    alt: 'A marble bust of Sappho, lit from the side, with Greek letters carved on the base.',
+  },
+  'the-moon-rose-and-other-poems': {
+    src: '/images/poetry/marble-bust-of-sappho.jpg',
+    alt: 'A marble bust of Sappho, lit from the side, with Greek letters carved on the base.',
+  },
 };
 
 export function poetryFigure(slug: string) {
